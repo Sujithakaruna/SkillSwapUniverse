@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Payment successful{% endblock %}
+{% block content %}
+<div class="alert alert-success">
+  <h4 class="alert-heading">Payment successful</h4>
+  <p>Thanks! Your payment was processed. Coordinate with the skill owner to schedule your session.</p>
+  <a class="btn btn-primary" href="{% url 'skills:list' %}">Back to Skills</a>
+</div>
+{% endblock %}

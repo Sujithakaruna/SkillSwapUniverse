@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Request exchange • SkillSwap{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h4 class="fw-semibold mb-2">Request exchange</h4>
+        <p class="text-secondary mb-3">
+          Post: <strong>{{ post.title }}</strong> by @{{ post.owner.username }}
+        </p>
+
+        <form method="post" action="">
+          {% csrf_token %}
+          {{ form.non_field_errors }}
+
+          <div class="mb-3">
+            <label class="form-label" for="{{ form.initial_message.id_for_label }}">Message (optional)</label>
+            {{ form.initial_message }}
+            {% if form.initial_message.errors %}
+              <div class="invalid-feedback d-block">
+                {{ form.initial_message.errors|striptags }}
+              </div>
+            {% endif %}
+          </div>
+
+          <button type="submit" class="btn btn-primary">Send request</button>
+          <a class="btn btn-outline-secondary ms-2" href="{% url 'skills:detail' post.id %}">Cancel</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

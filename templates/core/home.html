@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Home • SkillSwap{% endblock %}
+{% block content %}
+<section class="p-5 rounded-4 hero">
+  <div class="row align-items-center">
+    <div class="col-md-7">
+      <h1 class="display-5 fw-bold">
+        Learn & Teach with <span class="brand-gradient">SkillSwap</span>
+      </h1>
+      <p class="lead text-secondary mt-3">
+        Share your strengths, learn new skills — no barriers, just community.
+      </p>
+      <div class="mt-3">
+        {% if user.is_authenticated %}
+          <a class="btn btn-primary btn-lg" href="{% url 'accounts:profile' %}">Go to Profile</a>
+        {% else %}
+          <a class="btn btn-success btn-lg" href="{% url 'accounts:signup' %}">Create an Account</a>
+          <a class="btn btn-outline-secondary btn-lg ms-2" href="{% url 'accounts:login' %}">I already have one</a>
+        {% endif %}
+      </div>
+    </div>
+    <div class="col-md-5 mt-4 mt-md-0">
+      <div class="card shadow-sm border-0">
+        <div class="card-body">
+          <h5 class="card-title fw-semibold">What is SkillSwap?</h5>
+          <p class="text-secondary">
+            A friendly space to exchange skills — design for guitar, coding for yoga,
+            language for photography, and more.
+          </p>
+          <ul class="mb-0">
+            <li>Free to start</li>
+            <li>Simple signup & login</li>
+            <li>Admin-moderated for safety</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="mt-4">
+  <div class="row g-3">
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm">
+        <div class="card-body">
+          <h5 class="fw-semibold">Fast Signup</h5>
+          <p class="text-secondary mb-0">Create an account in seconds and start exploring.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm">
+        <div class="card-body">
+          <h5 class="fw-semibold">Safe Community</h5>
+          <p class="text-secondary mb-0">Admins can deactivate or remove accounts when needed.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card h-100 border-0 shadow-sm">
+        <div class="card-body">
+          <h5 class="fw-semibold">Free & Friendly</h5>
+          <p class="text-secondary mb-0">Learn and teach without barriers.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

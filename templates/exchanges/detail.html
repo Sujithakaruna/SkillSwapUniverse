@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+{% block title %}Exchange • {{ ex.post.title }}{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm mb-3">
+      <div class="card-body">
+        <div class="d-flex justify-content-between">
+          <div>
+            <div class="small text-secondary">{{ ex.created|date:"Y-m-d H:i" }}</div>
+            <h5 class="fw-semibold mb-1">{{ ex.post.title }}</h5>
+            <div class="small">From @{{ ex.from_user.username }} → To @{{ ex.to_user.username }}</div>
+          </div>
+          <span class="badge {% if ex.status == 'accepted' %}text-bg-success{% elif ex.status == 'declined' %}text-bg-danger{% elif ex.status == 'pending' %}text-bg-warning{% else %}text-bg-secondary{% endif %}">
+            {{ ex.get_status_display }}
+          </span>
+        </div>
+
+        {% if ex.initial_message %}
+          <div class="mt-2"><em>Initial message:</em> {{ ex.initial_message }}</div>
+        {% endif %}
+
+        {% if user.id == ex.to_user_id and ex.status == 'pending' %}
+          <div class="mt-3 d-flex gap-2">
+            <form method="post" action="{% url 'exchanges:accept' ex.id %}">{% csrf_token %}<button class="btn btn-success">Accept</button></form>
+            <form method="post" action="{% url 'exchanges:decline' ex.id %}">{% csrf_token %}<button class="btn btn-outline-danger">Decline</button></form>
+          </div>
+        {% endif %}
+
+        {# Accepted actions row (only for participants) #}
+        {% if ex.status == 'accepted' and user.is_authenticated and is_participant %}
+          <div class="mt-3 d-flex flex-wrap gap-2">
+            <form method="post" action="{% url 'exchanges:complete' ex.id %}">
+              {% csrf_token %}<button class="btn btn-success">Mark as completed</button>
+            </form>
+
+            <a class="btn btn-outline-primary" href="{% url 'exchanges:schedule' ex.id %}">Set / change schedule</a>
+
+            {% if ex.scheduled_time %}
+              <a class="btn btn-outline-secondary" href="{% url 'exchanges:ics' ex.id %}">Download .ics</a>
+              {% if gcal_url %}
+                <a class="btn btn-outline-dark" target="_blank" rel="noopener" href="{{ gcal_url }}">Add to Google Calendar</a>
+              {% endif %}
+            {% endif %}
+
+            {% if ex.post.kind|lower == 'offer' and ex.post.price %}
+              <a class="btn btn-primary" href="{% url 'payments:checkout' ex.post.id %}">Pay ₹{{ ex.post.price }}</a>
+            {% endif %}
+          </div>
+        {% endif %}
+
+        {% if ex.scheduled_time %}
+          <div class="mt-2">
+            <span class="text-secondary">Scheduled for:</span>
+            {{ ex.scheduled_time|date:"Y-m-d H:i" }}
+          </div>
+        {% endif %}
+
+        {% if ex.status == 'completed' and user.is_authenticated and is_participant %}
+          <div class="mt-3">
+            <a class="btn btn-outline-dark" href="{% url 'exchanges:review' ex.id %}">Leave / edit your review</a>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h6 class="fw-semibold">Messages</h6>
+        <div class="mb-3">
+          {% for m in ex.messages.all %}
+            <div class="mb-2">
+              <div class="small text-secondary">@{{ m.sender.username }} • {{ m.created|date:"Y-m-d H:i" }}</div>
+              <div>{{ m.body|linebreaksbr }}</div>
+            </div>
+          {% empty %}
+            <div class="text-secondary">No messages yet.</div>
+          {% endfor %}
+        </div>
+        <form method="post">
+          {% csrf_token %}
+          {{ msg_form.body }}
+          <button class="btn btn-primary mt-2" type="submit">Send</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

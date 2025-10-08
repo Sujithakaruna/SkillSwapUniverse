@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}New Skill Post • SkillSwap{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-8">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h4 class="fw-semibold mb-3">Create Skill Post</h4>
+        <form method="post">
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-sm-4">
+              <label class="form-label">Kind</label>
+              {{ form.kind }}
+            </div>
+            <div class="col-sm-8">
+              <label class="form-label">Title</label>
+              {{ form.title }}
+            </div>
+            <div class="col-12">
+              <label class="form-label">Description</label>
+              {{ form.description }}
+            </div>
+            <div class="col-sm-4" id="price-group">
+            <label class="form-label">Price (INR)</label>
+            {{ form.price }}
+            <div class="form-text">Leave blank for free sessions.</div>
+            </div>
+            <div class="col-sm-6">
+  <label class="form-label">
+    Tags
+    <span class="text-secondary small d-block">
+      skill: tools, topics, levels, languages, domains
+    </span>
+  </label>
+  {{ form.tags }}
+</div>
+            <div class="col-sm-3">
+              <label class="form-label">Location</label>
+              {{ form.location }}
+            </div>
+            <div class="col-sm-3">
+              <label class="form-label">Availability</label>
+              {{ form.availability }}
+            </div>
+          </div>
+          <button class="btn btn-primary mt-3" type="submit">Save</button>
+          <a class="btn btn-outline-secondary mt-3 ms-2" href="{% url 'skills:list' %}">Cancel</a>
+        </form>
+      </div>
+    </div>
+  </div>
+  <script>
+(function () {
+  const kind = document.querySelector('select[name="kind"]');
+  const priceGroup = document.getElementById('price-group');
+  const priceInput = document.querySelector('input[name="price"]');
+
+  function togglePrice() {
+    const isOffer = (kind.value || '').toLowerCase() === 'offer';
+    // show for Offer, hide for Want
+    priceGroup.style.display = isOffer ? '' : 'none';
+    // if switched to Want, clear any typed price
+    if (!isOffer && priceInput) {
+      priceInput.value = '';
+    }
+  }
+
+  if (kind && priceGroup) {
+    togglePrice();                       // run on first load
+    kind.addEventListener('change', togglePrice);  // run on change
+  }
+})();
+</script>
+
+</div>
+{% endblock %}

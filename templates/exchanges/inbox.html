@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ box|capfirst }} • Exchanges{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4 class="fw-semibold mb-0">{% if box == "inbox" %}Inbox{% else %}Sent{% endif %}</h4>
+  <div>
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'exchanges:inbox' %}">Inbox</a>
+    <a class="btn btn-sm btn-outline-secondary" href="{% url 'exchanges:outbox' %}">Sent</a>
+  </div>
+</div>
+<div class="list-group">
+  {% for r in requests %}
+    <a class="list-group-item list-group-item-action d-flex justify-content-between align-items-center" href="{% url 'exchanges:detail' r.id %}">
+      <div>
+        <div class="small text-secondary">{{ r.created|date:"Y-m-d H:i" }}</div>
+        <div><strong>{{ r.post.title }}</strong></div>
+        <div class="small">
+          {% if box == "inbox" %}From @{{ r.from_user.username }}{% else %}To @{{ r.to_user.username }}{% endif %}
+        </div>
+      </div>
+      <span class="badge {% if r.status == 'accepted' %}text-bg-success{% elif r.status == 'declined' %}text-bg-danger{% elif r.status == 'pending' %}text-bg-warning{% else %}text-bg-secondary{% endif %}">
+        {{ r.get_status_display }}
+      </span>
+    </a>
+  {% empty %}
+    <div class="text-secondary">No requests.</div>
+  {% endfor %}
+</div>
+{% endblock %}

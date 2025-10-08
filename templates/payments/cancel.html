@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Payment canceled{% endblock %}
+{% block content %}
+<div class="alert alert-warning">
+  <h4 class="alert-heading">Payment canceled</h4>
+  <p>No charge was made. You can try again anytime.</p>
+  <a class="btn btn-outline-secondary" href="{% url 'skills:list' %}">Back to Skills</a>
+</div>
+{% endblock %}

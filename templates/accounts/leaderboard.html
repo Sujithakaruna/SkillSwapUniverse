@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Leaderboard • SkillSwap{% endblock %}
+{% block content %}
+<h3 class="fw-semibold mb-3">Leaderboard</h3>
+<div class="list-group">
+  {% for p in top %}
+    <div class="list-group-item d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-3">
+        {% if p.avatar %}
+          <img src="{{ p.avatar.url }}" style="width:44px;height:44px" class="rounded-circle" alt="">
+        {% else %}
+          <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center" style="width:44px;height:44px">
+            {{ p.user.username|first|upper }}
+          </div>
+        {% endif %}
+        <div>
+          <div class="fw-semibold">@{{ p.user.username }}</div>
+          <div class="small text-secondary">{{ p.badge }}</div>
+        </div>
+      </div>
+      <span class="badge text-bg-primary">{{ p.points }} pts</span>
+    </div>
+  {% empty %}
+    <div class="text-secondary">No participants yet.</div>
+  {% endfor %}
+</div>
+{% endblock %}

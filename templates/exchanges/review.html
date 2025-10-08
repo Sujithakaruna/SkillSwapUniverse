@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Review • {{ ex.post.title }}{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+  <div class="col-md-7">
+    <div class="card border-0 shadow-sm">
+      <div class="card-body">
+        <h4 class="fw-semibold mb-2">{% if existing %}Edit your review{% else %}Leave a review{% endif %}</h4>
+        <div class="text-secondary mb-3">
+          Reviewing @{{ reviewed_user.username }} for <strong>{{ ex.post.title }}</strong>
+        </div>
+        <form method="post">
+          {% csrf_token %}
+          <div class="row g-3">
+            <div class="col-sm-3">
+              <label class="form-label">Rating (1–5)</label>
+              {{ form.rating }}
+            </div>
+            <div class="col-sm-9">
+              <label class="form-label">Comment</label>
+              {{ form.comment }}
+            </div>
+          </div>
+          <button class="btn btn-primary mt-3" type="submit">Save review</button>
+          <a class="btn btn-outline-secondary mt-3 ms-2" href="{% url 'exchanges:detail' ex.id %}">Back</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Skills • SkillSwap{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="fw-semibold mb-0">Browse Skills</h3>
+  <a class="btn btn-primary" href="{% url 'skills:create' %}">Create Post</a>
+</div>
+<form class="row g-2 mb-3">
+  <div class="col-lg-4">
+    <input class="form-control" name="q" placeholder="Search title, tags, location..." value="{{ q }}">
+  </div>
+  <div class="col-sm-3 col-lg-2">
+    <select class="form-select" name="kind">
+      <option value="">All</option>
+      <option value="offer" {% if kind == 'offer' %}selected{% endif %}>Offers</option>
+      <option value="want"  {% if kind == 'want'  %}selected{% endif %}>Wants</option>
+
+    </select>
+  </div>
+  <div class="col-sm-3 col-lg-2">
+    <input class="form-control" name="location" placeholder="Location" value="{{ location }}">
+  </div>
+  <div class="col-sm-3 col-lg-2">
+    <input class="form-control" name="availability" placeholder="Availability" value="{{ availability }}">
+  </div>
+  <div class="col-sm-3 col-lg-2">
+    <input class="form-control" name="tag" placeholder="Tag" value="{{ tag }}">
+  </div>
+  <div class="col-sm-3 col-lg-2">
+    <button class="btn btn-outline-secondary w-100" type="submit">Filter</button>
+  </div>
+</form>
+<div class="row g-3">
+  {% for p in posts %}
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <span class="badge {% if p.kind == 'offer' %}text-bg-success{% else %}text-bg-info{% endif %}">{{ p.get_kind_display }}</span>
+        <h5 class="fw-semibold mt-2">
+  <a href="{% url 'skills:detail' p.id %}" class="link-underline link-underline-opacity-0">
+    {{ p.title }}
+  </a>
+</h5>
+        <div class="text-secondary small">by @{{ p.owner.username }} • {{ p.location|default:"Online" }}</div>
+        <p class="mt-2 mb-1">{{ p.description|default:"—" }}</p>
+        {% if p.kind|lower == 'offer' and p.price %}
+  <div class="mt-1 fw-semibold">₹{{ p.price }}</div>
+{% endif %}
+        {% if p.tag_list %}
+  <div class="mt-2 d-flex flex-wrap gap-2">
+    {% for t in p.tag_list %}
+      <a class="badge text-bg-light text-decoration-none"
+         href="?q={{ q }}&kind={{ kind }}&location={{ location }}&availability={{ availability }}&tag={{ t|urlencode }}">
+        #{{ t }}
+      </a>
+    {% endfor %}
+  </div>
+{% endif %}
+
+        {% if p.tags %}<div class="small text-secondary">Tags: {{ p.tags }}</div>{% endif %}
+      </div>
+    </div>
+  </div>
+  {% empty %}
+  <div class="col-12 text-secondary">No posts found.</div>
+  {% endfor %}
+</div>
+<nav class="mt-3" aria-label="Skills pages">
+  <ul class="pagination">
+    {% if page_obj.has_previous %}
+      <li class="page-item">
+        <a class="page-link"
+           href="?q={{ q }}&kind={{ kind }}&location={{ location }}&availability={{ availability }}&tag={{ tag }}&page={{ page_obj.previous_page_number }}">Previous</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Previous</span></li>
+    {% endif %}
+    <li class="page-item disabled">
+      <span class="page-link">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    </li>
+    {% if page_obj.has_next %}
+      <li class="page-item">
+        <a class="page-link"
+           href="?q={{ q }}&kind={{ kind }}&location={{ location }}&availability={{ availability }}&tag={{ tag }}&page={{ page_obj.next_page_number }}">Next</a>
+      </li>
+    {% else %}
+      <li class="page-item disabled"><span class="page-link">Next</span></li>
+    {% endif %}
+  </ul>
+</nav>
+{% endblock %}
+

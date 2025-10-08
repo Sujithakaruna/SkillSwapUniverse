@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Delete Post • SkillSwap{% endblock %}
+{% block content %}
+<div class="alert alert-warning">
+  Are you sure you want to delete <strong>{{ post.title }}</strong>?
+</div>
+<form method="post">
+  {% csrf_token %}
+  <button class="btn btn-danger">Yes, delete</button>
+  <a class="btn btn-outline-secondary ms-2" href="{% url 'skills:detail' post.id %}">Cancel</a>
+</form>
+{% endblock %}

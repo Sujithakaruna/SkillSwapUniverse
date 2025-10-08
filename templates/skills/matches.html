@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Recommended Matches • SkillSwap{% endblock %}
+{% block content %}
+<h3 class="fw-semibold mb-3">Recommended for you</h3>
+<div class="row g-3">
+{% for p in posts %}
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm h-100">
+      <div class="card-body">
+        <span class="badge {% if p.kind == 'offer' %}text-bg-success{% else %}text-bg-info{% endif %}">{{ p.get_kind_display }}</span>
+        <h5 class="fw-semibold mt-2">{{ p.title }}</h5>
+        <div class="text-secondary small">by @{{ p.owner.username }} • {{ p.location|default:"Online" }}</div>
+        <p class="mt-2 mb-1">{{ p.description|default:"—" }}</p>
+        {% if p.tags %}<div class="small text-secondary">Tags: {{ p.tags }}</div>{% endif %}
+      </div>
+    </div>
+  </div>
+{% empty %}
+  <div class="col-12 text-secondary">No recommendations yet. Create a post first.</div>
+{% endfor %}
+</div>
+{% endblock %}
